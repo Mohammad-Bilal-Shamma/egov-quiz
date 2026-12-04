@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>الحكومة الإلكترونية — ملخص بصري و 100 سؤال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#F4F6F4;--surface:#FFFFFF;--surface2:#EDF1EE;--ink:#141F1B;--muted:#57665F;--line:#DDE4DF;
+--brand:#0B5D4E;--brand-ink:#FFFFFF;--brand-soft:#E2EFEA;--brand-mid:#4E9A86;
+--gold:#8A6414;--gold-soft:#F6EED6;
+--blue:#1D6FA5;
+--red:#B3372B;--red-soft:#FBEAE7;--green:#177245;--green-soft:#E3F1E8;
+--shadow:0 1px 2px rgba(16,26,22,.05),0 10px 30px rgba(16,26,22,.05);
+--radius:20px;
+}
+@media(prefers-color-scheme:dark){:root{
+--bg:#0D1311;--surface:#161E1B;--surface2:#1C2622;--ink:#ECF2EE;--muted:#9DB0A6;--line:#29352F;
+--brand:#2FB08F;--brand-ink:#05231B;--brand-soft:#173129;--brand-mid:#2A7A64;
+--gold:#DFBE6B;--gold-soft:#2B2513;
+--red:#E59A8F;--red-soft:#38221E;--green:#62C48D;--green-soft:#1B2E23;
+--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.fh{font-family:"Cairo",sans-serif}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 64px}
+
+/* ---------- Hero ---------- */
+.hero{padding:42px 0 26px}
+.hero-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
+.hero-badge svg{color:var(--brand);flex-shrink:0}
+.hero-badge.alt{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.hero-badge.alt svg{color:var(--brand-ink)}
+.hero h1{font-size:clamp(30px,5.6vw,46px);line-height:1.35;margin:0 0 10px;font-weight:900;letter-spacing:-.01em}
+.hero h1 .accent{color:var(--brand)}
+.hero p{color:var(--muted);max-width:660px;margin:0;font-size:16.5px;line-height:1.9}
+.stats-band{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-top:26px;overflow:hidden}
+.stats-band .cell{padding:16px 18px;text-align:center}
+.stats-band .cell+.cell{border-inline-start:1px solid var(--line)}
+.stats-band b{display:block;font-size:27px;font-family:"Cairo",sans-serif;font-weight:900;color:var(--brand);line-height:1.2}
+.stats-band span{font-size:12.5px;color:var(--muted);font-weight:500}
+@media(max-width:640px){.stats-band{grid-template-columns:repeat(2,1fr)}.stats-band .cell:nth-child(3){border-inline-start:0}.stats-band .cell:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ---------- Tabs ---------- */
+.tabs{position:sticky;top:10px;z-index:30;display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);padding:4px;border-radius:999px;margin:2px auto 22px;box-shadow:var(--shadow);max-width:520px}
+.tabs button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:var(--muted);font-family:"Cairo",sans-serif;font-weight:700;font-size:13.5px;padding:7px 10px;border-radius:999px;cursor:pointer;min-height:36px;transition:background .18s,color .18s}
+.tabs button svg{flex-shrink:0;width:15px;height:15px}
+.tabs button:hover{color:var(--ink)}
+.tabs button.active{background:var(--brand);color:var(--brand-ink)}
+
+/* ---------- Cards & sections ---------- */
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:18px;box-shadow:var(--shadow)}
+@media(max-width:640px){section.card{padding:20px 16px}}
+.lec-head{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.lec-num{flex-shrink:0;width:54px;height:54px;border-radius:15px;border:1.5px solid var(--brand);color:var(--brand);display:grid;place-items:center;font-family:"Cairo",sans-serif;font-weight:900;font-size:23px;background:var(--brand-soft)}
+.lec-head h2{margin:0;font-size:21.5px;line-height:1.45;font-weight:800}
+.lec-head p{margin:1px 0 0;color:var(--muted);font-size:13.5px}
+.lec-tag{margin-inline-start:auto;flex-shrink:0;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface2);border-radius:999px;padding:5px 12px}
+@media(max-width:560px){.lec-tag{display:none}}
+.keyline{display:flex;gap:11px;background:var(--brand-soft);border-radius:14px;padding:14px 16px;font-weight:600;margin:0 0 16px;font-size:15px;line-height:1.85}
+.keyline svg{flex-shrink:0;color:var(--brand);margin-top:5px}
+.keyline.gold{background:var(--gold-soft)}
+.keyline.gold svg{color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.mini{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--surface)}
+.mini .mini-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.mini .ic{width:38px;height:38px;flex-shrink:0;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.mini h3{margin:0;font-size:15.5px;font-weight:800}
+.mini p{font-size:14px;color:var(--muted);margin:6px 0 0}
+ul.tight{margin:4px 0;padding:0;list-style:none}
+ul.tight li{position:relative;font-size:14.5px;margin:5px 0;padding-inline-start:17px;line-height:1.8}
+ul.tight li::before{content:"";position:absolute;inset-inline-start:1px;top:.78em;width:6px;height:6px;border-radius:2px;background:var(--brand)}
+ul.tight li b{font-weight:700}
+.sec-title{font-size:16.5px;font-weight:800;margin:20px 0 10px;display:flex;align-items:center;gap:9px}
+.sec-title svg{color:var(--brand);flex-shrink:0}
+.sec-title:first-of-type{margin-top:2px}
+
+/* ---------- Tables ---------- */
+.tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0 16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:0;min-width:0}
+th,td{padding:11px 14px;text-align:right;vertical-align:top;line-height:1.7}
+th{background:var(--brand);color:var(--brand-ink);font-family:"Cairo",sans-serif;font-weight:700;font-size:13.5px;white-space:nowrap}
+td{border-top:1px solid var(--line)}
+tbody tr:nth-child(even) td{background:var(--surface2)}
+td:first-child{font-weight:600;white-space:nowrap}
+
+/* ---------- Case-study numbers ---------- */
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 16px}
+@media(max-width:560px){.numbers{grid-template-columns:1fr}}
+.num{background:var(--gold-soft);border-radius:14px;padding:16px 14px;text-align:center}
+.num b{font-size:20px;font-family:"Cairo",sans-serif;font-weight:900;display:block;color:var(--gold);direction:ltr;unicode-bidi:embed}
+.num span{font-size:12.5px;color:var(--muted);font-weight:500}
+
+/* ---------- Diagrams ---------- */
+.diagram{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:22px 18px;margin:0 0 16px;text-align:center}
+.diagram .cap{font-size:12.5px;color:var(--muted);margin-top:14px;font-weight:500}
+.diagram svg{max-width:100%;height:auto}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+.flow .step{background:var(--surface);border:1.5px solid var(--brand-mid);color:var(--ink);border-radius:12px;padding:9px 13px;font-weight:700;font-size:13.5px;font-family:"Cairo",sans-serif;line-height:1.6}
+.flow .step small{display:block;font-weight:500;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:12px;color:var(--muted)}
+.flow .arr{color:var(--brand);display:inline-flex;flex-shrink:0}
+.steps{position:relative;display:flex;gap:8px}
+.steps::before{content:"";position:absolute;top:21px;inset-inline-start:11%;inset-inline-end:11%;height:2px;background:var(--line)}
+.steps .stp{flex:1;text-align:center;position:relative;padding:0 2px}
+.steps .dot{width:42px;height:42px;margin:0 auto 9px;border-radius:50%;background:var(--surface);border:2px solid var(--brand);color:var(--brand);display:grid;place-items:center;font-family:"Cairo",sans-serif;font-weight:900;font-size:16px;position:relative;z-index:1}
+.steps .stp b{display:block;font-family:"Cairo",sans-serif;font-size:13.5px;line-height:1.55}
+.steps .stp span{font-size:12px;color:var(--muted);line-height:1.6;display:block}
+@media(max-width:640px){.steps{flex-wrap:wrap}.steps::before{display:none}.steps .stp{flex:1 1 30%;margin-bottom:8px}}
+.levels{display:flex;align-items:flex-end;gap:10px;max-width:640px;margin:4px auto 0}
+.levels .lvl{flex:1;text-align:center}
+.levels .bar{border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;color:#fff;font-family:"Cairo",sans-serif;font-weight:900;font-size:17px}
+.levels .lvl:nth-child(1) .bar{height:44px;background:color-mix(in srgb,var(--brand) 30%,var(--surface))}
+.levels .lvl:nth-child(2) .bar{height:66px;background:color-mix(in srgb,var(--brand) 52%,var(--surface))}
+.levels .lvl:nth-child(3) .bar{height:88px;background:color-mix(in srgb,var(--brand) 76%,var(--surface))}
+.levels .lvl:nth-child(4) .bar{height:110px;background:var(--brand)}
+.levels .lvl b{display:block;font-family:"Cairo",sans-serif;font-size:13.5px;margin-top:9px}
+.levels .lvl span{font-size:12px;color:var(--muted);display:block;line-height:1.6}
+@media(prefers-color-scheme:dark){.levels .bar{color:#06231B}}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:820px){.pillars{grid-template-columns:repeat(2,1fr)}}
+.pillars.six{grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.pillars.six{grid-template-columns:repeat(2,1fr)}}
+.pillars .pil{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 13px}
+.pillars .pnum{font-family:"Cairo",sans-serif;font-weight:900;font-size:24px;line-height:1;color:var(--brand);opacity:.3}
+.pillars .pil b{display:block;font-family:"Cairo",sans-serif;font-size:14px;margin:7px 0 2px;line-height:1.6}
+.pillars .pil span{font-size:12.5px;color:var(--muted);line-height:1.65;display:block}
+.hidden{display:none!important}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--brand);color:var(--brand-ink);border:0;border-radius:13px;padding:14px 26px;font-family:"Cairo",sans-serif;font-weight:800;font-size:15.5px;cursor:pointer;min-height:52px;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.ghost:hover{filter:none;background:var(--brand-soft)}
+
+/* ---------- Quiz ---------- */
+.quizbar{position:static;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:16px;box-shadow:var(--shadow)}
+.qb-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;font-family:"Cairo",sans-serif;font-weight:800;font-size:14.5px}
+.qb-row .score b{color:var(--brand)}
+.progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:10px}
+.progress i{display:block;height:100%;background:var(--brand);width:0;transition:width .35s ease;border-radius:99px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 15px;cursor:pointer;font-family:"Cairo",sans-serif;font-weight:700;font-size:13.5px;min-height:44px;transition:background .15s,color .15s,border-color .15s}
+.filters button:hover{color:var(--ink);border-color:var(--brand-mid)}
+.filters button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button.reset{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;color:var(--brand);border-color:var(--brand-mid)}
+.filters button.reset:hover{background:var(--brand-soft);color:var(--brand)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:14px;box-shadow:var(--shadow)}
+@media(max-width:640px){.q{padding:18px 15px}}
+.q-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.q-tag{font-size:12px;background:var(--brand-soft);color:var(--brand);font-weight:700;padding:4px 11px;border-radius:99px}
+.q-count{font-size:12.5px;color:var(--muted)}
+.q-status{margin-inline-start:auto;font-size:12px;font-weight:800;padding:4px 11px;border-radius:99px;display:none;align-items:center;gap:5px}
+.q-status.ok{display:inline-flex;background:var(--green-soft);color:var(--green)}
+.q-status.bad{display:inline-flex;background:var(--red-soft);color:var(--red)}
+.q h3{font-size:16.5px;margin:12px 0 14px;line-height:1.75;font-weight:700}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:11px;align-items:center;width:100%;text-align:right;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;padding:13px 15px;font-size:14.5px;cursor:pointer;min-height:52px;line-height:1.7;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--brand);background:var(--brand-soft)}
+.opt .letter{flex-shrink:0;width:29px;height:29px;border-radius:9px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-family:"Cairo",sans-serif;font-size:13px}
+.opt .mark{margin-inline-start:auto;flex-shrink:0;display:none}
+.opt.correct{border-color:var(--green);background:var(--green-soft)}
+.opt.correct .letter{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.correct .mark{display:inline-flex;color:var(--green)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.wrong .letter{background:var(--red);color:#fff;border-color:var(--red)}
+.opt.wrong .mark{display:inline-flex;color:var(--red)}
+.opt:disabled{cursor:default}
+.explain{display:none;margin-top:13px;background:var(--gold-soft);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.85}
+.explain.show{display:flex;gap:9px}
+.explain svg{flex-shrink:0;color:var(--gold);margin-top:4px}
+.result{text-align:center;padding:34px 22px}
+.result .rlabel{font-size:14px;color:var(--muted);font-weight:600}
+.result .score{font-size:56px;font-family:"Cairo",sans-serif;font-weight:900;color:var(--brand);line-height:1.15;margin:4px 0}
+.result .rmsg{font-family:"Cairo",sans-serif;font-weight:700;font-size:16px;margin-bottom:20px}
+.breakdown{max-width:460px;margin:0 auto 22px;text-align:right}
+.breakdown .brow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13.5px}
+.breakdown .brow .bl{width:86px;flex-shrink:0;font-weight:700;font-family:"Cairo",sans-serif}
+.breakdown .brow .btrack{flex:1;height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.breakdown .brow .btrack i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.breakdown .brow .bv{width:44px;flex-shrink:0;color:var(--muted);font-weight:600;direction:ltr;text-align:left}
+.result .rbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:14px 10px 4px;line-height:1.9}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+.tabs,.quizbar,#viewQuiz,.no-print,footer{display:none!important}
+body{background:#fff}
+section.card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="hero-top">
+<span class="hero-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 9 5H3l9-5z"/></svg>خدمات الحكومة الإلكترونية</span>
+<span class="hero-badge alt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>د. محمد بسام حمامي</span>
+</div>
+<h1>الحكومة الإلكترونية:<br>الملخص البصري <span class="accent">+ اختبار الـ 100 سؤال</span></h1>
+<p>أقصر ملخص ممكن من المحاضرات 2 و 3 و 4 و 6 فقط — كل فكرة في سطر، وكل مفهوم له رسمة توضيحية. ثم اختبر نفسك: اختر الإجابة ويُصحَّح لك فوراً مع التعليل.</p>
+<div class="stats-band">
+<div class="cell"><b>4</b><span>محاضرات ملخّصة</span></div>
+<div class="cell"><b>100</b><span>سؤال اختيار من متعدد</span></div>
+<div class="cell"><b>5</b><span>رسومات توضيحية</span></div>
+<div class="cell"><b>8</b><span>أبعاد تشغيلية</span></div>
+</div>
+</header>
+
+<nav class="tabs">
+<button id="tabSummary" class="active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>الملخص المختصر</button>
+<button id="tabQuiz"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>الاختبار — 100 سؤال</button>
+</nav>
+
+<!-- ============ SUMMARY ============ -->
+<main id="viewSummary">
+
+<section class="card">
+<div class="lec-head"><div class="lec-num">2</div><div><h2>المفهوم والنماذج</h2><p>ما الحكومة الإلكترونية؟ ولماذا وُجدت؟</p></div><span class="lec-tag">المحاضرة الثانية</span></div>
+<div class="keyline"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span><b>بجملة واحدة:</b> استخدام تكنولوجيا المعلومات والاتصالات لتقديم الخدمات الحكومية للمواطنين والجهات بسرعة وشفافية، في أي وقت ومن أي مكان.</span></div>
+<div class="grid2">
+<div class="mini"><div class="mini-head"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h3>أهدافها</h3></div><ul class="tight"><li>خدمة أسرع وأرخص للمواطن</li><li>شفافية ومحاربة الفساد</li><li>تقليل الورق والازدحام والتنقّل</li><li>كفاءة أعلى داخل الجهات نفسها</li></ul></div>
+<div class="mini"><div class="mini-head"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span><h3>مراحل تطوّرها</h3></div><div class="flow" style="justify-content:flex-start"><span class="step">نشر معلومات</span><span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><span class="step">تفاعل</span><span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><span class="step">تعامل كامل</span><span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><span class="step">تحوّل وتكامل</span></div><p>من موقع يعرض معلومات فقط… إلى خدمات تُنجَز كاملة إلكترونياً.</p></div>
+</div>
+<div class="diagram">
+<svg viewBox="0 0 640 300" role="img" aria-label="مخطط النماذج الأربعة للحكومة الإلكترونية">
+<line x1="320" y1="150" x2="470" y2="66" style="stroke:var(--line)" stroke-width="2"/>
+<line x1="320" y1="150" x2="470" y2="234" style="stroke:var(--line)" stroke-width="2"/>
+<line x1="320" y1="150" x2="170" y2="66" style="stroke:var(--line)" stroke-width="2"/>
+<line x1="320" y1="150" x2="170" y2="234" style="stroke:var(--line)" stroke-width="2"/>
+<g font-family="IBM Plex Sans Arabic, sans-serif">
+<rect x="380" y="34" width="180" height="64" rx="13" style="fill:var(--surface);stroke:var(--line)"/>
+<text x="470" y="63" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="900" font-size="18" style="fill:var(--brand)">G2C</text>
+<text x="470" y="86" text-anchor="middle" font-size="13" style="fill:var(--muted)">للمواطنين</text>
+<rect x="380" y="202" width="180" height="64" rx="13" style="fill:var(--surface);stroke:var(--line)"/>
+<text x="470" y="231" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="900" font-size="18" style="fill:var(--brand)">G2B</text>
+<text x="470" y="254" text-anchor="middle" font-size="13" style="fill:var(--muted)">للأعمال والشركات</text>
+<rect x="80" y="34" width="180" height="64" rx="13" style="fill:var(--surface);stroke:var(--line)"/>
+<text x="170" y="63" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="900" font-size="18" style="fill:var(--brand)">G2G</text>
+<text x="170" y="86" text-anchor="middle" font-size="13" style="fill:var(--muted)">بين الجهات الحكومية</text>
+<rect x="80" y="202" width="180" height="64" rx="13" style="fill:var(--surface);stroke:var(--line)"/>
+<text x="170" y="231" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="900" font-size="18" style="fill:var(--brand)">G2E</text>
+<text x="170" y="254" text-anchor="middle" font-size="13" style="fill:var(--muted)">للموظفين</text>
+</g>
+<circle cx="320" cy="150" r="55" style="fill:var(--brand)"/>
+<text x="320" y="147" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="900" font-size="19" fill="#FFFFFF">الحكومة</text>
+<text x="320" y="172" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF" opacity=".85">G</text>
+</svg>
+<div class="cap">رسمة 1 — النماذج الأربعة: الحكومة في الوسط، وحولها من تخدمهم</div>
+</div>
+<ul class="tight"><li><b>الفرق عن التقليدية:</b> التقليدية = حضور شخصي + ورق + ساعات دوام. الإلكترونية = إلكتروني + 24/7 + بلا واسطة.</li><li><b>شروط نجاحها:</b> بنية تحتية رقمية + تشريعات + كوادر مدرّبة + ثقة وأمان.</li><li><b>أبرز تحدٍّ:</b> الفجوة الرقمية (من لا يملك إنترنت أو مهارة رقمية).</li></ul>
+</section>
+
+<section class="card">
+<div class="lec-head"><div class="lec-num">3</div><div><h2>النماذج بالتفصيل + الأبعاد التشغيلية الثمانية</h2><p>G2C و G2B و G2G — وكيف تعمل المنظومة فعلياً؟</p></div><span class="lec-tag">المحاضرة الثالثة</span></div>
+<div class="tbl"><table>
+<thead><tr><th>النموذج</th><th>يخدم</th><th>مثال يحفظ</th></tr></thead>
+<tbody>
+<tr><td>G2C</td><td>المواطن</td><td>تجديد جواز / دفع فواتير / حجز موعد</td></tr>
+<tr><td>G2B</td><td>الشركات</td><td>المناقصات الإلكترونية / التراخيص / الضرائب</td></tr>
+<tr><td>G2G</td><td>جهة حكومية ↔ جهة أخرى</td><td>تبادل البيانات وربط السجلات بين الوزارات</td></tr>
+<tr><td>G2E</td><td>الموظف الحكومي</td><td>الرواتب والإجازات والتدريب الداخلي</td></tr>
+</tbody></table></div>
+<h3 class="sec-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>أنواع خدمات G2C الأربعة — من الأبسط إلى الأكمل</h3>
+<div class="diagram">
+<div class="levels">
+<div class="lvl"><div class="bar">1</div><b>إعلامية</b><span>قراءة فقط</span></div>
+<div class="lvl"><div class="bar">2</div><b>تفاعلية</b><span>نموذج واستفسار</span></div>
+<div class="lvl"><div class="bar">3</div><b>تعاملية</b><span>دفع وإنجاز كامل</span></div>
+<div class="lvl"><div class="bar">4</div><b>تشاركية</b><span>تصويت واستطلاع رأي</span></div>
+</div>
+<div class="cap">كلما ارتفع المستوى ازدادت مشاركة المواطن واكتمال الخدمة إلكترونياً</div>
+</div>
+<h3 class="sec-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>الأبعاد التشغيلية الثمانية — المنظومة لا تعمل ببُعد واحد</h3>
+<div class="pillars">
+<div class="pil"><div class="pnum">01</div><b>التقنية والبنية التحتية</b><span>شبكات وأنظمة وبوابات</span></div>
+<div class="pil"><div class="pnum">02</div><b>العمليات والإجراءات</b><span>تبسيط قبل الأتمتة</span></div>
+<div class="pil"><div class="pnum">03</div><b>الموارد البشرية</b><span>تدريب وتأهيل</span></div>
+<div class="pil"><div class="pnum">04</div><b>التنظيم والحوكمة</b><span>هياكل ومسؤوليات واضحة</span></div>
+<div class="pil"><div class="pnum">05</div><b>القوانين والتشريعات</b><span>توقيع إلكتروني وخصوصية</span></div>
+<div class="pil"><div class="pnum">06</div><b>التمويل</b><span>ميزانية واستدامة</span></div>
+<div class="pil"><div class="pnum">07</div><b>الأمن والثقة</b><span>حماية البيانات</span></div>
+<div class="pil"><div class="pnum">08</div><b>إدارة التغيير</b><span>مقاومة التحوّل وثقافة رقمية</span></div>
+</div>
+<div class="keyline gold"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 13l4-4 4 3 5-6"/></svg><span><b>دراسة حالة — قطاع الاتصالات</b> (احفظ الأرقام):</span></div>
+<div class="numbers">
+<div class="num"><b>10 → 2 days</b><span>زمن إنجاز الخدمة: 10 أيام ← يومان</span></div>
+<div class="num"><b>−60%</b><span>انخفاض التكلفة</span></div>
+<div class="num"><b>88%</b><span>رضا المستفيدين</span></div>
+</div>
+</section>
+
+<section class="card">
+<div class="lec-head"><div class="lec-num">4</div><div><h2>إعادة هندسة العمليات BPR</h2><p>لا تُؤتمت عملية معقّدة — أعد تصميمها من الصفر أولاً</p></div><span class="lec-tag">المحاضرة الرابعة</span></div>
+<div class="keyline"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span><b>بجملة واحدة:</b> إعادة تفكير وتصميم <b>جذرية</b> للعمليات لتحقيق قفزة كبيرة في السرعة والتكلفة والجودة — وليست تحسيناً بسيطاً.</span></div>
+<div class="diagram">
+<div class="steps">
+<div class="stp"><div class="dot">1</div><b>تحديد العملية</b><span>اختيار العملية ونطاقها</span></div>
+<div class="stp"><div class="dot">2</div><b>تحليل الواقع</b><span>As-Is — كما هي الآن</span></div>
+<div class="stp"><div class="dot">3</div><b>تصميم المستقبل</b><span>To-Be — كما يجب أن تكون</span></div>
+<div class="stp"><div class="dot">4</div><b>التنفيذ</b><span>تطبيق التصميم الجديد</span></div>
+<div class="stp"><div class="dot">5</div><b>المتابعة والقياس</b><span>قياس النتائج والتحسين</span></div>
+</div>
+<div class="cap">رسمة 2 — مراحل BPR الخمس</div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>وجه المقارنة</th><th>BPR — إعادة الهندسة</th><th>التحسين المستمر</th></tr></thead>
+<tbody>
+<tr><td>حجم التغيير</td><td>جذري وشامل</td><td>تدريجي وبسيط</td></tr>
+<tr><td>نقطة البدء</td><td>من الصفر (صفحة بيضاء)</td><td>من العملية الحالية</td></tr>
+<tr><td>النتيجة</td><td>قفزة كبيرة دفعة واحدة</td><td>تحسّن صغير متراكم</td></tr>
+<tr><td>المخاطرة</td><td>عالية — مقاومة تغيير</td><td>منخفضة</td></tr>
+</tbody></table></div>
+<div class="keyline gold"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 13l4-4 4 3 5-6"/></svg><span><b>دراسة حالة — الترخيص الحكومي</b> (احفظ الأرقام):</span></div>
+<div class="numbers">
+<div class="num"><b>12 → 4</b><span>عدد الخطوات</span></div>
+<div class="num"><b>15 → 2 days</b><span>زمن الإنجاز: 15 يوماً ← يومان</span></div>
+<div class="num"><b>−87%</b><span>انخفاض الزمن الكلي</span></div>
+</div>
+<ul class="tight"><li><b>شرط النجاح الأول:</b> دعم الإدارة العليا.</li><li><b>أكبر عائق:</b> مقاومة الموظفين للتغيير.</li></ul>
+</section>
+
+<section class="card">
+<div class="lec-head"><div class="lec-num">6</div><div><h2>الأمن السيبراني وتشريعات البيانات و Zero Trust</h2><p>بلا أمان لا توجد ثقة، وبلا ثقة لا توجد حكومة إلكترونية</p></div><span class="lec-tag">المحاضرة السادسة</span></div>
+<h3 class="sec-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>مثلث CIA — أهداف الأمن الثلاثة</h3>
+<div class="diagram">
+<svg viewBox="0 0 560 290" role="img" aria-label="مثلث CIA: السرية والسلامة والتوافر">
+<polygon points="280,62 118,238 442,238" fill="none" style="stroke:var(--brand-mid)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="280" cy="62" r="47" fill="#0E6B5E"/>
+<text x="280" y="60" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="900" font-size="21" fill="#FFFFFF">C</text>
+<text x="280" y="84" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="700" font-size="13.5" fill="#FFFFFF">السرية</text>
+<circle cx="118" cy="238" r="47" fill="#1D6FA5"/>
+<text x="118" y="236" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="900" font-size="21" fill="#FFFFFF">I</text>
+<text x="118" y="260" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="700" font-size="13.5" fill="#FFFFFF">السلامة</text>
+<circle cx="442" cy="238" r="47" fill="#8A6414"/>
+<text x="442" y="236" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="900" font-size="21" fill="#FFFFFF">A</text>
+<text x="442" y="260" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="700" font-size="13.5" fill="#FFFFFF">التوافر</text>
+</svg>
+<div class="flow" style="margin-top:6px">
+<span class="step">السرية<span style="display:block;font-weight:500;font-size:12px;color:var(--muted)">لا يطّلع إلا المصرّح له</span></span>
+<span class="step">السلامة<span style="display:block;font-weight:500;font-size:12px;color:var(--muted)">البيانات لا تُعدَّل دون إذن</span></span>
+<span class="step">التوافر<span style="display:block;font-weight:500;font-size:12px;color:var(--muted)">الخدمة متاحة عند الحاجة</span></span>
+</div>
+<div class="cap">رسمة 3 — أي خلل في ضلع واحد يهدد المنظومة كلها</div>
+</div>
+<h3 class="sec-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>تشريعات حماية البيانات حول العالم</h3>
+<div class="tbl"><table>
+<thead><tr><th>التشريع</th><th>النطاق</th><th>كلمة مفتاحية</th></tr></thead>
+<tbody>
+<tr><td>GDPR</td><td>الاتحاد الأوروبي</td><td>الأشمل والأشهر عالمياً</td></tr>
+<tr><td>UK GDPR</td><td>المملكة المتحدة</td><td>النسخة البريطانية بعد بريكست</td></tr>
+<tr><td>CCPA</td><td>ولاية كاليفورنيا — أمريكا</td><td>حق المستهلك في بياناته</td></tr>
+<tr><td>PDPL</td><td>السعودية</td><td>نظام حماية البيانات الشخصية</td></tr>
+</tbody></table></div>
+<div class="keyline"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span><b>Zero Trust بجملة واحدة:</b> «لا تثق أبداً — تحقّق دائماً» من كل مستخدم وجهاز وطلب وصول، حتى لو كان من داخل الشبكة.</span></div>
+<div class="tbl"><table>
+<thead><tr><th>وجه المقارنة</th><th>الأمن التقليدي</th><th>Zero Trust</th></tr></thead>
+<tbody>
+<tr><td>الثقة</td><td>يثق بمن هو داخل الشبكة</td><td>لا يثق بأحد افتراضياً</td></tr>
+<tr><td>التحقق</td><td>مرة واحدة عند الدخول</td><td>مستمر مع كل وصول</td></tr>
+<tr><td>الفكرة</td><td>قلعة وخندق حولها</td><td>تحقق عند كل باب داخلي</td></tr>
+</tbody></table></div>
+<h3 class="sec-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8.4 9 9 5-.6 9-4 9-9V7z"/></svg>ركائز Zero Trust الست</h3>
+<div class="pillars six">
+<div class="pil"><div class="pnum">01</div><b>الهويات</b><span>من أنت؟ + MFA</span></div>
+<div class="pil"><div class="pnum">02</div><b>الأجهزة</b><span>هل الجهاز موثوق؟</span></div>
+<div class="pil"><div class="pnum">03</div><b>الشبكات</b><span>تجزئة دقيقة للشبكة</span></div>
+<div class="pil"><div class="pnum">04</div><b>التطبيقات</b><span>حماية كل تطبيق</span></div>
+<div class="pil"><div class="pnum">05</div><b>البيانات</b><span>تشفير وتصنيف</span></div>
+<div class="pil"><div class="pnum">06</div><b>البنية التحتية</b><span>خوادم وسحابة آمنة</span></div>
+</div>
+</section>
+<div class="no-print" style="text-align:center;margin:10px 0 4px"><button class="btn" id="startQuizBtn">جاهز؟ ابدأ اختبار الـ 100 سؤال<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button></div>
+</main>
+
+<!-- ============ QUIZ ============ -->
+<main id="viewQuiz" class="hidden">
+<div class="quizbar">
+<div class="qb-row"><span>تقدّمك: <span id="answeredCount">0</span> / 100 &nbsp;·&nbsp; <span id="progressPct">0%</span></span><span class="score">نتيجتك: <b id="scoreCount">0</b> صحيحة</span></div>
+<div class="progress"><i id="progressBar"></i></div>
+<div class="filters">
+<button class="active" data-f="all">الكل (100)</button>
+<button data-f="2">محاضرة 2 (20)</button>
+<button data-f="3">محاضرة 3 (28)</button>
+<button data-f="4">محاضرة 4 (24)</button>
+<button data-f="6">محاضرة 6 (28)</button>
+<button id="resetBtn" class="reset"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>إعادة من الصفر</button>
+</div>
+</div>
+<div id="quizList"></div>
+<div id="finalBox" class="card result hidden">
+<div class="rlabel">نتيجتك النهائية</div>
+<div class="score" id="finalScore">0/100</div>
+<div class="rmsg" id="finalMsg"></div>
+<div class="breakdown" id="finalBreakdown"></div>
+<div class="rbtns">
+<button class="btn" id="resetBtn2"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>أعد الاختبار</button>
+<button class="btn ghost" id="reviewBtn">راجع أخطائي فقط</button>
+</div>
+</div>
+</main>
+
+<footer>المحتوى ملخّص من محاضرات المادة الأربع المرسلة (2، 3، 4، 6) فقط • المحاضرتان 1 و 5 غير مشمولتين</footer>
+</div>
+
+<script>
+var QUESTIONS=[
+{lec:2,q:"ما التعريف الأدق للحكومة الإلكترونية؟",o:["بناء مواقع إلكترونية للوزارات فقط","استخدام تكنولوجيا المعلومات والاتصالات لتقديم الخدمات الحكومية بكفاءة وشفافية","إلغاء جميع المعاملات الورقية فوراً","تحويل الموظفين إلى مبرمجين"],a:1,e:"التعريف يجمع: تقنية + خدمات + كفاءة وشفافية — وليس مجرد موقع."},
+{lec:2,q:"أي مما يلي من أهداف الحكومة الإلكترونية؟",o:["زيادة عدد الموظفين","إطالة زمن المعاملة","تقديم الخدمة في أي وقت ومن أي مكان","حصر الخدمة بساعات الدوام"],a:2,e:"الخدمة 24/7 ومن أي مكان من جوهر الحكومة الإلكترونية."},
+{lec:2,q:"ما أول مرحلة في تطوّر الحكومة الإلكترونية؟",o:["التحوّل والتكامل الكامل","التعامل والدفع الإلكتروني","نشر المعلومات على الموقع","التصويت الإلكتروني"],a:2,e:"الترتيب: نشر معلومات ← تفاعل ← تعامل ← تحوّل وتكامل."},
+{lec:2,q:"نموذج G2C يعني تقديم الخدمة من الحكومة إلى:",o:["حكومة أخرى","الموظفين","المواطنين","الشركات"],a:2,e:"C = Citizen = المواطن."},
+{lec:2,q:"نموذج G2B يخدم أساساً:",o:["قطاع الأعمال والشركات","الموظفين الحكوميين","الطلاب فقط","الجهات الأمنية"],a:0,e:"B = Business = الأعمال."},
+{lec:2,q:"ما الفرق الجوهري بين الحكومة التقليدية والإلكترونية؟",o:["عدد المباني","الإلكترونية تُنجز الخدمة عن بُعد دون حضور شخصي وورق","لا يوجد أي فرق","التقليدية أسرع دائماً"],a:1,e:"الحضور والورق وساعات الدوام هي قيود النموذج التقليدي."},
+{lec:2,q:"أي مما يلي يُعد من تحديات الحكومة الإلكترونية؟",o:["الفجوة الرقمية","وفرة الإنترنت","كثرة الكوادر المدرّبة","ارتفاع رضا المواطنين"],a:0,e:"من لا يملك اتصالاً أو مهارة رقمية قد يُستبعد — هذا هو التحدي."},
+{lec:2,q:"من شروط نجاح الحكومة الإلكترونية:",o:["الاكتفاء بشراء الأجهزة","بنية تحتية رقمية وتشريعات وكوادر مدرّبة معاً","إلغاء القوانين القديمة دون بديل","السرية التامة عن المواطنين"],a:1,e:"النجاح منظومة متكاملة: تقنية + قانون + بشر."},
+{lec:2,q:"كيف تساهم الحكومة الإلكترونية في مكافحة الفساد؟",o:["بزيادة الوسطاء","بتقليل الاحتكاك المباشر وزيادة الشفافية وتتبّع المعاملة","بإخفاء الإجراءات","بتعقيد الخطوات"],a:1,e:"كلما قلّ الاحتكاك البشري وازداد التتبّع، قلّت فرص الفساد."},
+{lec:2,q:"آخر وأكمل مرحلة في تطوّر الحكومة الإلكترونية هي:",o:["نشر المعلومات","التفاعل عبر النماذج","التحوّل والتكامل بين الجهات","طباعة النماذج إلكترونياً"],a:2,e:"في مرحلة التحوّل تتكامل الجهات وتُعاد هندسة الخدمات حول المواطن."},
+{lec:2,q:"تقديم الخدمة على مدار الساعة (24/7) يعني أن الحكومة الإلكترونية:",o:["تعمل في أوقات الدوام فقط","تتيح إنجاز الخدمة في أي وقت دون التقيّد بساعات الدوام","تتطلب حضور المواطن ليلاً","تتوقف في أيام العطل"],a:1,e:"من جوهر الفرق عن التقليدية: إلكتروني + 24/7 + بلا واسطة."},
+{lec:2,q:"أي مما يلي يُعد من أهداف الحكومة الإلكترونية؟",o:["زيادة الازدحام في الدوائر","تقليل الورق والازدحام والتنقّل","إطالة الإجراءات","زيادة عدد الوسطاء"],a:1,e:"الأهداف: خدمة أسرع وأرخص، شفافية ومحاربة فساد، ورق وازدحام وتنقّل أقل، وكفاءة أعلى داخل الجهات."},
+{lec:2,q:"في مرحلة «التفاعل» من مراحل تطوّر الحكومة الإلكترونية يستطيع المواطن:",o:["قراءة المعلومات فقط","تعبئة النماذج والاستفسار إلكترونياً","التصويت العام فقط","إنجاز الدفع فقط دون استفسار"],a:1,e:"التفاعل = اتجاهان: نموذج واستفسار — بعد مرحلة النشر وقبل التعامل الكامل."},
+{lec:2,q:"نموذج G2E يوجّه خدمات الحكومة إلى:",o:["الشركات","المواطنين","موظفي الحكومة أنفسهم","حكومات الدول الأخرى"],a:2,e:"E = Employee: رواتب وإجازات وتدريب داخلي للموظف الحكومي."},
+{lec:2,q:"أي مما يلي مثال على نموذج G2G؟",o:["دفع مواطن لفاتورة","ربط السجلات وتبادل البيانات بين الوزارات","تقديم شركة على مناقصة","حجز مواطن لموعد"],a:1,e:"G2G علاقة بين جهة حكومية وجهة حكومية أخرى."},
+{lec:2,q:"تزداد شفافية الحكومة الإلكترونية لأن المعاملة تصبح:",o:["شفوية وسريعة النسيان","قابلة للتتبّع وموثّقة إلكترونياً وتقلّ فيها الواسطة","مخفية عن المواطن","مشروطة بمراجعة شخصية متكررة"],a:1,e:"التوثيق والتتبّع وتقليل الاحتكاك المباشر أساس الشفافية ومحاربة الفساد."},
+{lec:2,q:"مفهوم «الفجوة الرقمية» يعني:",o:["بطء أجهزة الحكومة","وجود فئات لا تملك اتصالاً بالإنترنت أو مهارة رقمية فتُستبعد من الخدمة","اختلاف أسعار الأجهزة","كثرة المواقع الحكومية"],a:1,e:"هذا هو التعريف الوارد في المحاضرة لأبرز تحديات الحكومة الإلكترونية."},
+{lec:2,q:"أي مما يلي يميّز الحكومة التقليدية؟",o:["الإنجاز عن بُعد","حضور شخصي ومعاملات ورقية وساعات دوام محددة","خدمة على مدار الساعة","غياب الوسطاء"],a:1,e:"هذه قيود النموذج التقليدي التي جاءت الحكومة الإلكترونية لتجاوزها."},
+{lec:2,q:"الترتيب الصحيح لمراحل تطوّر الحكومة الإلكترونية هو:",o:["تعامل ← نشر ← تفاعل ← تحوّل","نشر معلومات ← تفاعل ← تعامل كامل ← تحوّل وتكامل","تحوّل ← تعامل ← نشر ← تفاعل","تفاعل ← نشر ← تحوّل ← تعامل"],a:1,e:"أربع مراحل متدرجة: من عرض المعلومات فقط إلى التكامل الكامل بين الجهات."},
+{lec:2,q:"أي مما يلي ليس من شروط نجاح الحكومة الإلكترونية؟",o:["بنية تحتية رقمية","تشريعات داعمة","كوادر مدرّبة","إبقاء الإجراءات الورقية كما هي دون أي تغيير"],a:3,e:"الشروط: بنية تحتية رقمية + تشريعات + كوادر مدرّبة + ثقة وأمان."},
+{lec:3,q:"مثال صحيح على خدمة G2C هو:",o:["ربط سجلات وزارتين","تجديد جواز السفر للمواطن إلكترونياً","منح إجازة لموظف","تبادل بيانات بين بلديتين"],a:1,e:"المستفيد مواطن = G2C."},
+{lec:3,q:"المناقصات والمشتريات الحكومية الإلكترونية للشركات تندرج تحت:",o:["G2C","G2G","G2B","G2E"],a:2,e:"المستفيد شركة = G2B."},
+{lec:3,q:"الهدف الأساسي من نموذج G2G هو:",o:["بيع منتجات للمواطنين","تبادل البيانات والتكامل بين الجهات الحكومية","تدريب الموظفين","جمع الضرائب"],a:1,e:"G2G يربط الجهات ببعضها حتى لا يُطلب من المواطن بيانات موجودة أصلاً لدى جهة أخرى."},
+{lec:3,q:"نموذج G2E يقدّم خدمات مثل:",o:["دفع فواتير المواطنين","الرواتب والإجازات والتدريب للموظف الحكومي","تراخيص الشركات","التصويت العام"],a:1,e:"E = Employee = الموظف."},
+{lec:3,q:"الخدمة الإعلامية (أبسط أنواع G2C) تقتصر على:",o:["الدفع الإلكتروني","نشر المعلومات للقراءة فقط","تقديم طلب كامل","التصويت"],a:1,e:"إعلامية = اتجاه واحد: الحكومة تنشر والمواطن يقرأ."},
+{lec:3,q:"عندما يدفع المواطن رسوم معاملته ويُنجزها كاملة عبر البوابة، فهذه خدمة:",o:["إعلامية","تفاعلية","تعاملية","داخلية"],a:2,e:"التعاملية هي الأكمل إجرائياً: طلب + دفع + إنجاز."},
+{lec:3,q:"الاستطلاعات والتصويت الإلكتروني أمثلة على الخدمات:",o:["التشاركية","الإعلامية","الداخلية","المحاسبية"],a:0,e:"التشاركية تُشرك المواطن في الرأي والقرار."},
+{lec:3,q:"كم عدد الأبعاد التشغيلية لمنظومة الحكومة الإلكترونية؟",o:["4","6","8","10"],a:2,e:"ثمانية أبعاد: تقنية، عمليات، بشرية، تنظيم، تشريعات، تمويل، أمن، إدارة تغيير."},
+{lec:3,q:"تبسيط الإجراءات قبل أتمتتها يندرج تحت البُعد:",o:["التمويلي","التشغيلي (العمليات والإجراءات)","الأمني فقط","التسويقي"],a:1,e:"أتمتة إجراء معقّد تنتج نظاماً معقّداً — بسّط أولاً."},
+{lec:3,q:"تدريب الموظفين على الأنظمة الرقمية يندرج تحت البُعد:",o:["البشري","التقني","التمويلي","القانوني"],a:0,e:"التقنية بلا كوادر مؤهلة لا تعمل."},
+{lec:3,q:"في دراسة حالة قطاع الاتصالات، أصبح زمن إنجاز الخدمة:",o:["من 10 أيام إلى 5 أيام","من 10 أيام إلى يومين","من شهر إلى أسبوع","لم يتغيّر"],a:1,e:"10 أيام ← يومان — رقم يُحفظ كما هو."},
+{lec:3,q:"في دراسة حالة الاتصالات، بلغت نسبة رضا المستفيدين:",o:["60%","75%","88%","99%"],a:2,e:"الرضا 88%، وانخفاض التكلفة 60%."},
+{lec:3,q:"في دراسة حالة الاتصالات، انخفضت تكلفة تقديم الخدمة بنسبة:",o:["20%","40%","60%","87%"],a:2,e:"التكلفة −60% (أما 87% فهي انخفاض زمن الترخيص في محاضرة BPR)."},
+{lec:3,q:"من قنوات تقديم خدمات G2C:",o:["البوابة الإلكترونية وتطبيقات الجوال","الاجتماعات الداخلية فقط","المراسلات الورقية","لوحات الإعلانات"],a:0,e:"القنوات رقمية: بوابة، جوال، أكشاك خدمة ذاتية."},
+{lec:3,q:"تراخيص الشركات عبر البوابة الحكومية مثال على نموذج:",o:["G2C","G2B","G2G","G2E"],a:1,e:"المستفيد شركة = G2B — ومن أمثلته في جدول النماذج: التراخيص والضرائب والمناقصات الإلكترونية."},
+{lec:3,q:"دفع المواطن لفواتيره عبر البوابة الحكومية مثال على خدمة:",o:["G2B","G2G","G2C","G2E"],a:2,e:"دفع الفواتير من أمثلة G2C الواردة في جدول النماذج."},
+{lec:3,q:"عندما يملأ المواطن نموذجاً إلكترونياً ويرسل استفساراً دون إتمام المعاملة كاملة، فالخدمة:",o:["إعلامية","تفاعلية","تشاركية","داخلية"],a:1,e:"تفاعلية = نموذج واستفسار، وهي المستوى الثاني في سلّم أنواع G2C."},
+{lec:3,q:"أعلى مستويات خدمات G2C من حيث مشاركة المواطن هو المستوى:",o:["الإعلامي","التفاعلي","التعاملي","التشاركي"],a:3,e:"التشاركية (تصويت واستطلاع رأي) هي المستوى الرابع والأخير في السلّم."},
+{lec:3,q:"وضوح الهياكل والمسؤوليات داخل الجهات الحكومية يندرج تحت البُعد:",o:["التمويلي","التنظيمي والحوكمة","الأمني","التقني"],a:1,e:"التنظيم والحوكمة = هياكل ومسؤوليات واضحة."},
+{lec:3,q:"تنظيم التوقيع الإلكتروني وحماية الخصوصية يندرج تحت بُعد:",o:["القوانين والتشريعات","الموارد البشرية","إدارة التغيير","البنية التحتية"],a:0,e:"البُعد الخامس: القوانين والتشريعات — توقيع إلكتروني وخصوصية."},
+{lec:3,q:"تأمين ميزانية مستدامة لتشغيل المنظومة الرقمية يندرج تحت البُعد:",o:["التقني","التمويلي","البشري","الأمني"],a:1,e:"التمويل = ميزانية واستدامة."},
+{lec:3,q:"حماية بيانات المستفيدين من الاختراق والتسريب تندرج أساساً تحت بُعد:",o:["الأمن والثقة","العمليات والإجراءات","التنظيم والحوكمة","التمويل"],a:0,e:"البُعد السابع: الأمن والثقة — حماية البيانات."},
+{lec:3,q:"التعامل مع مقاومة الموظفين للتحوّل الرقمي وبناء ثقافة رقمية يندرج تحت بُعد:",o:["التمويل","القوانين والتشريعات","إدارة التغيير","الشبكات"],a:2,e:"البُعد الثامن: إدارة التغيير — مقاومة التحوّل وثقافة رقمية."},
+{lec:3,q:"توفير الشبكات والأنظمة والبوابات الإلكترونية يندرج تحت البُعد:",o:["البشري","التقني والبنية التحتية","القانوني","التنظيمي"],a:1,e:"البُعد الأول: التقنية والبنية التحتية — شبكات وأنظمة وبوابات."},
+{lec:3,q:"الفكرة الأساسية من دراسة الأبعاد التشغيلية الثمانية مجتمعة هي:",o:["الاكتفاء بالبُعد التقني وحده","أن المنظومة لا تعمل ببُعد واحد بل بتكامل الأبعاد كلها","إلغاء الأبعاد غير التقنية","تأجيل بقية الأبعاد إلى مراحل لاحقة دائماً"],a:1,e:"النجاح تكاملي: تقنية وعمليات وبشر وتنظيم وتشريعات وتمويل وأمن وإدارة تغيير."},
+{lec:3,q:"في دراسة حالة قطاع الاتصالات، كانت الخدمة قبل التحوّل الرقمي تستغرق:",o:["يومين","5 أيام","10 أيام","15 يوماً"],a:2,e:"قبل التحوّل: 10 أيام ← بعد: يومان (أما 15 يوماً فهي حالة الترخيص في محاضرة BPR)."},
+{lec:3,q:"من قنوات تقديم الخدمات الحكومية الإلكترونية للمستفيدين:",o:["أكشاك الخدمة الذاتية وتطبيقات الجوال","المراسلات الورقية فقط","الحضور الشخصي فقط","لوحات الإعلانات الورقية"],a:0,e:"القنوات رقمية: بوابة إلكترونية وتطبيقات جوال وأكشاك خدمة ذاتية."},
+{lec:3,q:"تبادل البيانات بين جهتين حكوميتين بحيث لا يُطلب من المواطن وثيقة تملكها جهة أخرى هو تطبيق لنموذج:",o:["G2C","G2B","G2G","G2E"],a:2,e:"هذا هو هدف G2G: تبادل البيانات والتكامل بين الجهات الحكومية."},
+{lec:4,q:"تعريف إعادة هندسة العمليات BPR هو:",o:["تحسين بسيط تدريجي للإجراءات","إعادة تفكير وتصميم جذرية للعمليات لتحقيق قفزة كبيرة في الأداء","شراء أنظمة جديدة فقط","نقل الموظفين بين الأقسام"],a:1,e:"الكلمات المفتاحية: جذرية + قفزة كبيرة."},
+{lec:4,q:"يستهدف BPR تحسيناً جذرياً في مؤشرات مثل:",o:["عدد الاجتماعات","التكلفة والجودة والسرعة والخدمة","مساحة المكاتب","عدد النماذج الورقية"],a:1,e:"هذه هي مؤشرات الأداء الكلاسيكية التي يقيسها BPR."},
+{lec:4,q:"الفارق الصحيح بين BPR والتحسين المستمر هو:",o:["لا فارق بينهما","BPR جذري من الصفر، والتحسين المستمر تدريجي من الوضع الحالي","التحسين المستمر أخطر وأكبر","BPR لا يحتاج إدارة"],a:1,e:"BPR = صفحة بيضاء وقفزة؛ التحسين المستمر = خطوات صغيرة متراكمة."},
+{lec:4,q:"أول خطوة عملية في مراحل BPR هي:",o:["شراء البرمجيات","تحديد العملية المستهدفة ونطاقها","فصل الموظفين","المتابعة والقياس"],a:1,e:"نبدأ بتحديد العملية، ثم تحليل As-Is ثم تصميم To-Be."},
+{lec:4,q:"مصطلح As-Is في BPR يعني:",o:["الوضع المستقبلي المطلوب","تحليل ووصف العملية كما هي حالياً","اسم برنامج حاسوبي","فريق التنفيذ"],a:1,e:"As-Is = الحاضر، To-Be = المستقبل المصمَّم."},
+{lec:4,q:"مصطلح To-Be في BPR يعني:",o:["إلغاء العملية","تصميم العملية كما يجب أن تكون مستقبلاً","أرشفة الوثائق","تدقيق مالي"],a:1,e:"To-Be هو التصميم الجديد الجذري للعملية."},
+{lec:4,q:"في دراسة حالة الترخيص الحكومي، انخفض عدد الخطوات من:",o:["20 إلى 10","12 إلى 4","8 إلى 6","15 إلى 12"],a:1,e:"12 خطوة ← 4 خطوات فقط."},
+{lec:4,q:"في دراسة حالة الترخيص، انخفض زمن الإنجاز من:",o:["15 يوماً إلى يومين","شهر إلى أسبوع","5 أيام إلى 3 أيام","10 أيام إلى يومين"],a:0,e:"15 يوماً ← يومان (أما 10←2 فهي حالة الاتصالات)."},
+{lec:4,q:"بلغت نسبة انخفاض الزمن الكلي في حالة الترخيص:",o:["60%","75%","87%","50%"],a:2,e:"−87% من الزمن — نتيجة التصميم الجذري."},
+{lec:4,q:"عبارة «الصفحة البيضاء» في BPR تعني:",o:["طباعة النماذج على ورق أبيض","البدء بتصميم العملية من الصفر دون تقيّد بالوضع الحالي","حذف جميع البيانات","تأجيل المشروع"],a:1,e:"لا نسأل «كيف نحسّن الحالي؟» بل «لو بدأنا اليوم من الصفر، كيف نصمّمها؟»."},
+{lec:4,q:"أهم عوامل نجاح BPR هو:",o:["دعم والتزام الإدارة العليا","تجاهل الموظفين","السرية التامة","تقليل التدريب"],a:0,e:"بلا رعاية من القمة ينهار أي تغيير جذري."},
+{lec:4,q:"أكبر عائق يواجه مشاريع BPR عادة هو:",o:["وفرة الميزانية","مقاومة العاملين للتغيير","سهولة الإجراءات","قلة المنافسين"],a:1,e:"التغيير الجذري يهدد الروتين والمصالح — فتأتي المقاومة."},
+{lec:4,q:"عدد مراحل إعادة هندسة العمليات BPR هو:",o:["3 مراحل","4 مراحل","5 مراحل","7 مراحل"],a:2,e:"المراحل الخمس: تحديد العملية، تحليل As-Is، تصميم To-Be، التنفيذ، المتابعة والقياس."},
+{lec:4,q:"المرحلة الثانية في مراحل BPR هي:",o:["التنفيذ","تحليل الواقع الحالي As-Is","تصميم المستقبل To-Be","المتابعة والقياس"],a:1,e:"بعد تحديد العملية ونطاقها نحلّلها كما هي الآن (As-Is)."},
+{lec:4,q:"آخر مرحلة في مراحل BPR هي:",o:["تحديد العملية","تحليل الواقع","التنفيذ","المتابعة والقياس"],a:3,e:"بعد التنفيذ نقيس النتائج ونقيّم أثر التصميم الجديد."},
+{lec:4,q:"في جدول المقارنة بين BPR والتحسين المستمر، توصف مخاطرة مشاريع BPR بأنها:",o:["منعدمة","منخفضة","عالية بسبب مقاومة التغيير","غير مذكورة"],a:2,e:"التغيير الجذري مخاطره عالية — أما التحسين المستمر فمخاطرته منخفضة."},
+{lec:4,q:"نقطة بدء التحسين المستمر هي:",o:["صفحة بيضاء من الصفر","العملية الحالية كما هي مع تحسينات تدريجية","إلغاء العملية نهائياً","شراء نظام جديد"],a:1,e:"التحسين المستمر ينطلق من الوضع الحالي؛ BPR وحده ينطلق من الصفر."},
+{lec:4,q:"نتيجة BPR المتوقعة توصف بأنها:",o:["تحسّن صغير متراكم","قفزة كبيرة في الأداء دفعة واحدة","ثبات الأداء كما هو","تراجع مؤقت دائم"],a:1,e:"قفزة كبيرة في السرعة والتكلفة والجودة — هذا جوهر إعادة الهندسة."},
+{lec:4,q:"أتمتة عملية معقّدة كما هي دون إعادة تصميمها تؤدي غالباً إلى:",o:["نظام أبسط تلقائياً","نظام إلكتروني معقّد يحمل عيوب العملية القديمة","إلغاء الحاجة إلى الموظفين","نجاح مضمون للمشروع"],a:1,e:"مبدأ المحاضرة: لا تُؤتمت عملية معقّدة — أعد تصميمها من الصفر أولاً، وبسّط قبل الأتمتة."},
+{lec:4,q:"في دراسة حالة الترخيص الحكومي، كان زمن الإنجاز قبل إعادة الهندسة:",o:["يومان","5 أيام","10 أيام","15 يوماً"],a:3,e:"قبل إعادة الهندسة: 15 يوماً و12 خطوة ← بعدها: يومان و4 خطوات."},
+{lec:4,q:"مرحلة «التنفيذ» في BPR تأتي:",o:["قبل تصميم المستقبل","بعد تصميم To-Be وقبل المتابعة والقياس","كأول مرحلة","بعد المتابعة والقياس"],a:1,e:"التسلسل: تحديد ← تحليل ← تصميم ← تنفيذ ← متابعة وقياس."},
+{lec:4,q:"يحتاج BPR إلى دعم الإدارة العليا أساساً لأن:",o:["التغيير جذري وشامل ويواجه مقاومة","عدد الموظفين قليل","البرمجيات باهظة الثمن فقط","القوانين تمنع أي تغيير"],a:0,e:"التغيير الجذري بلا رعاية والتزام من القمة ينهار أمام مقاومة التغيير."},
+{lec:4,q:"حجم التغيير في التحسين المستمر يوصف بأنه:",o:["جذري وشامل","تدريجي وبسيط","يبدأ من الصفر","عالي المخاطرة"],a:1,e:"مقابل BPR الجذري، التحسين المستمر تدريجي وبسيط ونتيجته تحسّن صغير متراكم."},
+{lec:4,q:"تصميم العملية «كما يجب أن تكون» مستقبلاً يتم في مرحلة:",o:["As-Is","To-Be","التنفيذ","المتابعة"],a:1,e:"To-Be هي مرحلة التصميم المستقبلي، وتأتي بعد تحليل الواقع As-Is."},
+{lec:6,q:"حرف C في مثلث CIA يرمز إلى:",o:["التوافر","السرية (Confidentiality)","السرعة","الامتثال"],a:1,e:"CIA = السرية، السلامة، التوافر."},
+{lec:6,q:"حرف I في مثلث CIA يرمز إلى:",o:["الإنترنت","السلامة/التكاملية (Integrity)","الهوية","الابتكار"],a:1,e:"Integrity = بقاء البيانات صحيحة دون تعديل غير مصرّح."},
+{lec:6,q:"حرف A في مثلث CIA يرمز إلى:",o:["المصادقة","الأرشفة","التوافر (Availability)","التدقيق"],a:2,e:"Availability = الخدمة والبيانات متاحة عند الحاجة."},
+{lec:6,q:"حماية البيانات من الاطّلاع لغير المصرّح لهم تحقق مبدأ:",o:["التوافر","السرية","السلامة","النسخ الاحتياطي"],a:1,e:"السرية = من يحق له أن يرى؟"},
+{lec:6,q:"اكتشاف أي تعديل غير مصرّح على البيانات يتعلق بمبدأ:",o:["السلامة/التكاملية","التوافر","التسويق","الشفافية العامة"],a:0,e:"السلامة تضمن أن ما خُزّن هو ما يُقرأ دون عبث."},
+{lec:6,q:"تعطّل بوابة الخدمات الحكومية ليوم كامل يُعد إخلالاً بمبدأ:",o:["السرية","التوافر","السرية والسلامة معاً فقط","لا علاقة له بالأمن"],a:1,e:"البيانات موجودة وسرية، لكنها غير متاحة = خلل توافر."},
+{lec:6,q:"تشريع GDPR هو قانون حماية البيانات الخاص بـ:",o:["أمريكا","السعودية","الاتحاد الأوروبي","الصين"],a:2,e:"GDPR أوروبي وهو الأشهر والأشمل عالمياً."},
+{lec:6,q:"تشريع CCPA خاص بـ:",o:["ولاية كاليفورنيا الأمريكية","كندا","ألمانيا","اليابان"],a:0,e:"CCPA = California Consumer Privacy Act."},
+{lec:6,q:"نظام PDPL هو نظام حماية البيانات الشخصية في:",o:["الإمارات","السعودية","مصر","تركيا"],a:1,e:"PDPL = النظام السعودي لحماية البيانات الشخصية."},
+{lec:6,q:"وجود UK GDPR منفصلاً سببه:",o:["اختلاف اللغة","خروج بريطانيا من الاتحاد الأوروبي (بريكست)","رفض بريطانيا حماية البيانات","اندماجها مع CCPA"],a:1,e:"بعد بريكست احتفظت بريطانيا بنسختها الخاصة الموازية لـ GDPR."},
+{lec:6,q:"المبدأ الأساسي لنموذج Zero Trust هو:",o:["ثق بكل من داخل الشبكة","لا تثق أبداً — تحقّق دائماً","أوقف الإنترنت عن الموظفين","اعتمد على كلمة مرور واحدة قوية"],a:1,e:"Never Trust, Always Verify — التحقق مع كل طلب وصول."},
+{lec:6,q:"الفرق الجوهري بين الأمن التقليدي و Zero Trust هو:",o:["السعر فقط","التقليدي يثق بمن داخل الشبكة، و Zero Trust لا يثق بأحد افتراضياً ويتحقق باستمرار","Zero Trust بلا كلمات مرور نهائياً","التقليدي أحدث"],a:1,e:"نموذج «القلعة والخندق» سقط لأن التهديد قد يكون من الداخل."},
+{lec:6,q:"المصادقة متعددة العوامل MFA تندرج أساساً ضمن ركيزة Zero Trust الخاصة بـ:",o:["الشبكات","الهويات","المباني","الطباعة"],a:1,e:"ركائز Zero Trust الست: الهويات، الأجهزة، الشبكات، التطبيقات، البيانات، البنية التحتية."},
+{lec:6,q:"كم عدد ركائز نموذج Zero Trust؟",o:["3","4","6","8"],a:2,e:"ست ركائز — لا تخلطها مع أبعاد المحاضرة 3 الثمانية ولا مع مثلث CIA الثلاثي."},
+{lec:6,q:"اطّلاع موظف على بيانات مواطن دون أن يكون مصرّحاً له بذلك يُعد إخلالاً بمبدأ:",o:["التوافر","السرية","السلامة","الأداء"],a:1,e:"السرية تعني: لا يطّلع على البيانات إلا المصرّح له."},
+{lec:6,q:"تغيير مبلغ مالي في قاعدة بيانات حكومية دون إذن يُعد إخلالاً بمبدأ:",o:["السلامة/التكاملية","التوافر","السرية فقط","لا مبدأ من مثلث CIA"],a:0,e:"السلامة تضمن بقاء البيانات صحيحة دون تعديل غير مصرّح."},
+{lec:6,q:"يوصف تشريع GDPR في المحاضرة بأنه:",o:["الأقدم محلياً","الأشمل والأشهر عالمياً في حماية البيانات","خاص بولاية أمريكية واحدة","نظام عربي"],a:1,e:"GDPR أوروبي، وهو المرجع الأشمل والأشهر عالمياً."},
+{lec:6,q:"نطاق تطبيق UK GDPR هو:",o:["الاتحاد الأوروبي","المملكة المتحدة","ولاية كاليفورنيا","السعودية"],a:1,e:"UK GDPR هي النسخة البريطانية الموازية بعد بريكست."},
+{lec:6,q:"الكلمة المفتاحية الأبرز لتشريع CCPA هي:",o:["حق المستهلك في بياناته","تشفير الشبكات","التوقيع الإلكتروني","الضرائب الرقمية"],a:0,e:"CCPA = قانون خصوصية المستهلك في كاليفورنيا، ويركّز على حق المستهلك في بياناته."},
+{lec:6,q:"في نموذج Zero Trust يتم التحقق من هوية المستخدم وصلاحية وصوله:",o:["مرة واحدة عند أول دخول فقط","بشكل مستمر مع كل طلب وصول","عند نهاية الدوام فقط","لا يتم التحقق أصلاً"],a:1,e:"التحقق المستمر مع كل وصول هو الفرق الجوهري عن الأمن التقليدي."},
+{lec:6,q:"تشبيه «القلعة والخندق» يصف نموذج:",o:["Zero Trust","الأمن التقليدي","التحسين المستمر","G2G"],a:1,e:"الأمن التقليدي يحمي المحيط الخارجي ويثق بمن في الداخل — كقلعة يحميها خندق."},
+{lec:6,q:"التأكد من أن الجهاز المستخدم للوصول موثوق يندرج ضمن ركيزة Zero Trust الخاصة بـ:",o:["الهويات","الأجهزة","البيانات","التطبيقات"],a:1,e:"ركيزة الأجهزة تسأل: هل الجهاز موثوق؟"},
+{lec:6,q:"التجزئة الدقيقة للشبكة تندرج ضمن ركيزة Zero Trust الخاصة بـ:",o:["الشبكات","الهويات","البنية التحتية","الأجهزة"],a:0,e:"ركيزة الشبكات: تجزئة دقيقة للشبكة."},
+{lec:6,q:"تشفير البيانات وتصنيفها حسب حساسيتها يندرج ضمن ركيزة Zero Trust الخاصة بـ:",o:["الأجهزة","التطبيقات","البيانات","الهويات"],a:2,e:"ركيزة البيانات: تشفير وتصنيف."},
+{lec:6,q:"حماية كل تطبيق على حدة بدل الاكتفاء بحماية محيط الشبكة تندرج ضمن ركيزة Zero Trust الخاصة بـ:",o:["التطبيقات","الشبكات","الأجهزة","البنية التحتية"],a:0,e:"ركيزة التطبيقات: حماية كل تطبيق."},
+{lec:6,q:"تأمين الخوادم والبيئة السحابية التي تعمل عليها الأنظمة يندرج ضمن ركيزة Zero Trust الخاصة بـ:",o:["الهويات","البيانات","البنية التحتية","الأجهزة"],a:2,e:"الركيزة السادسة: البنية التحتية — خوادم وسحابة آمنة."},
+{lec:6,q:"يطبّق Zero Trust مبدأ التحقق حتى على طلبات الوصول القادمة من:",o:["خارج الشبكة فقط","داخل الشبكة أيضاً","الإنترنت العام فقط","الأجهزة الشخصية فقط"],a:1,e:"«لا تثق أبداً — تحقّق دائماً» حتى لو كان الطلب من داخل الشبكة."},
+{lec:6,q:"ركيزة Zero Trust التي تجيب عن سؤال «من أنت؟» هي ركيزة:",o:["الأجهزة","الشبكات","الهويات","البيانات"],a:2,e:"الهويات: التحقق ممن يطلب الوصول، وتدعمها المصادقة متعددة العوامل MFA."}
+];
+var state={};
+var CHECK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>';
+var CROSS='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 9 6 6M15 9l-6 6"/></svg>';
+var BULB='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>';
+function showTab(t){
+document.getElementById('viewSummary').classList.toggle('hidden',t!=='summary');
+document.getElementById('viewQuiz').classList.toggle('hidden',t!=='quiz');
+document.getElementById('tabSummary').classList.toggle('active',t==='summary');
+document.getElementById('tabQuiz').classList.toggle('active',t==='quiz');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderQuiz(){
+var list=document.getElementById('quizList');list.innerHTML='';
+var letters=['أ','ب','ج','د'];
+QUESTIONS.forEach(function(item,idx){
+var card=document.createElement('div');card.className='q';card.dataset.lec=item.lec;card.dataset.idx=idx;
+var head=document.createElement('div');head.className='q-head';
+var tag=document.createElement('span');tag.className='q-tag';tag.textContent='محاضرة '+item.lec;
+var cnt=document.createElement('span');cnt.className='q-count';cnt.textContent='سؤال '+(idx+1)+' من 100';
+var st=document.createElement('span');st.className='q-status';st.id='st-'+idx;
+head.appendChild(tag);head.appendChild(cnt);head.appendChild(st);
+card.appendChild(head);
+var h=document.createElement('h3');h.textContent=item.q;card.appendChild(h);
+var optsBox=document.createElement('div');optsBox.className='opts';
+item.o.forEach(function(o,oi){
+var btn=document.createElement('button');btn.type='button';btn.className='opt';btn.dataset.q=idx;btn.dataset.o=oi;
+var letter=document.createElement('span');letter.className='letter';letter.textContent=letters[oi];
+var label=document.createElement('span');label.textContent=o;
+var mark=document.createElement('span');mark.className='mark';
+btn.appendChild(letter);btn.appendChild(label);btn.appendChild(mark);
+(function(b){b.addEventListener('click',function(){answer(b);});})(btn);
+optsBox.appendChild(btn);
+});
+card.appendChild(optsBox);
+var ex=document.createElement('div');ex.className='explain';ex.id='ex-'+idx;
+ex.innerHTML=BULB+'<span><b>التعليل:</b> </span>';
+ex.querySelector('span').appendChild(document.createTextNode(item.e));
+card.appendChild(ex);
+list.appendChild(card);
+});
+updateBar();
+}
+function answer(btn){
+var qi=+btn.dataset.q, oi=+btn.dataset.o;
+if(state[qi]!==undefined)return;
+state[qi]=oi;
+var item=QUESTIONS[qi];
+var card=btn.closest('.q');
+var correct=oi===item.a;
+card.querySelectorAll('.opt').forEach(function(b){
+b.disabled=true;
+if(+b.dataset.o===item.a){b.classList.add('correct');b.querySelector('.mark').innerHTML=CHECK;}
+});
+if(!correct){btn.classList.add('wrong');btn.querySelector('.mark').innerHTML=CROSS;}
+var st=document.getElementById('st-'+qi);
+st.className='q-status '+(correct?'ok':'bad');
+st.textContent=correct?'إجابة صحيحة':'إجابة خاطئة';
+document.getElementById('ex-'+qi).classList.add('show');
+updateBar();
+}
+function updateBar(){
+var answered=Object.keys(state).length;
+var score=0;Object.keys(state).forEach(function(k){if(state[k]===QUESTIONS[k].a)score++});
+document.getElementById('answeredCount').textContent=answered;
+document.getElementById('scoreCount').textContent=score;
+document.getElementById('progressBar').style.width=(answered/100*100)+'%';
+document.getElementById('progressPct').textContent=Math.round(answered/100*100)+'%';
+if(answered===100){
+var box=document.getElementById('finalBox');box.classList.remove('hidden');
+document.getElementById('finalScore').textContent=score+'/100';
+var pct=Math.round(score/100*100);
+var msg=pct>=90?'ممتاز — جاهز تماماً':pct>=75?'جيد جداً — راجع أخطاءك القليلة وستكون في القمة':pct>=50?'جيد — ركّز على المحاضرات التي أخطأت فيها أكثر':'لا بأس — عُد إلى الملخص أعلاه ثم أعد المحاولة';
+document.getElementById('finalMsg').textContent=msg+' ('+pct+'%)';
+var bd=document.getElementById('finalBreakdown');bd.innerHTML='';
+[2,3,4,6].forEach(function(lec){
+var tot=0,ok=0;
+QUESTIONS.forEach(function(q,i){if(q.lec===lec){tot++;if(state[i]===q.a)ok++;}});
+var row=document.createElement('div');row.className='brow';
+var bl=document.createElement('span');bl.className='bl';bl.textContent='محاضرة '+lec;
+var track=document.createElement('span');track.className='btrack';
+var fill=document.createElement('i');fill.style.width=(tot?ok/tot*100:0)+'%';
+track.appendChild(fill);
+var bv=document.createElement('span');bv.className='bv';bv.textContent=ok+'/'+tot;
+row.appendChild(bl);row.appendChild(track);row.appendChild(bv);
+bd.appendChild(row);
+});
+box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+}
+function filterQ(f,btn){
+document.querySelectorAll('.filters button[data-f]').forEach(function(b){b.classList.remove('active')});
+if(btn)btn.classList.add('active');
+document.querySelectorAll('.q').forEach(function(c){c.style.display=(f==='all'||c.dataset.lec===f)?'':'none'});
+}
+function resetQuiz(){state={};document.getElementById('finalBox').classList.add('hidden');renderQuiz();filterQ('all',document.querySelector('.filters button[data-f="all"]'));window.scrollTo({top:0,behavior:'smooth'});}
+function reviewWrong(){
+document.querySelectorAll('.filters button[data-f]').forEach(function(b){b.classList.remove('active')});
+document.querySelectorAll('.q').forEach(function(c){
+var idx=+c.dataset.idx;
+var wrong=state[idx]!==undefined&&state[idx]!==QUESTIONS[idx].a;
+c.style.display=wrong?'':'none';
+});
+window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('tabSummary').addEventListener('click',function(){showTab('summary');});
+document.getElementById('tabQuiz').addEventListener('click',function(){showTab('quiz');});
+document.getElementById('startQuizBtn').addEventListener('click',function(){showTab('quiz');});
+document.querySelectorAll('.filters button[data-f]').forEach(function(b){
+b.addEventListener('click',function(){filterQ(b.dataset.f,b);});
+});
+document.getElementById('resetBtn').addEventListener('click',resetQuiz);
+document.getElementById('resetBtn2').addEventListener('click',resetQuiz);
+document.getElementById('reviewBtn').addEventListener('click',reviewWrong);
+renderQuiz();
+</script>
+</body>
+</html>
